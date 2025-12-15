@@ -34,7 +34,14 @@ describe('Fernet', () => {
     const fernet = new Fernet(key);
     const token = fernet.encrypt(text);
     const decryptedText = fernet.decrypt(token);
-    expect(decryptedText).toEqual(text);
+    expect(decryptedText.toString('utf-8')).toEqual(text);
+  });
+
+  it('should return a Buffer from decrypt', () => {
+    const fernet = new Fernet(key);
+    const token = fernet.encrypt(text);
+    const decrypted = fernet.decrypt(token);
+    expect(Buffer.isBuffer(decrypted)).toBe(true);
   });
 
   it('should throw error when the key is invalid', () => {
